@@ -93,7 +93,7 @@ func goneError(target Target, resp Response) (*GoneError, bool) {
 	text := strings.ToLower(string(resp.Body))
 	for _, state := range []string{"banned", "deleted", "suspended"} {
 		if strings.HasSuffix(title, ": "+state) || mentionState(text, state, target.Kind) {
-			kind := "feed"
+			kind := "target"
 			switch target.Kind {
 			case "r":
 				kind = "community"

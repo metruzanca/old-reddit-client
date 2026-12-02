@@ -118,7 +118,7 @@ func TestTargetToken(t *testing.T) {
 	}
 }
 
-func TestCanonicalizeFeedURL(t *testing.T) {
+func TestCanonicalizeURL(t *testing.T) {
 	cases := []struct{ in, want string }{
 		{"https://www.reddit.com/r/golang/.rss", "https://old.reddit.com/r/golang/new/"},
 		{"https://www.reddit.com/r/golang.rss", "https://old.reddit.com/r/golang/new/"},
@@ -130,8 +130,8 @@ func TestCanonicalizeFeedURL(t *testing.T) {
 		{"not a url", "not a url"},
 	}
 	for _, c := range cases {
-		if got := CanonicalizeFeedURL(c.in); got != c.want {
-			t.Errorf("CanonicalizeFeedURL(%q) = %q, want %q", c.in, got, c.want)
+		if got := CanonicalizeURL(c.in); got != c.want {
+			t.Errorf("CanonicalizeURL(%q) = %q, want %q", c.in, got, c.want)
 		}
 	}
 }

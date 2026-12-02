@@ -246,7 +246,7 @@ func userRestOK(rest []string) bool {
 	return false
 }
 
-// paginationQuery copies the listing cursor and NSFW params from a feed or
+// paginationQuery copies the listing cursor and NSFW params from a listing or
 // next-page URL. The fetch target itself is always newest-first.
 func paginationQuery(u *url.URL) url.Values {
 	out := url.Values{}
@@ -287,9 +287,9 @@ func TargetToken(raw string) string {
 	return target.Kind + "/" + strings.ToLower(target.Name)
 }
 
-// CanonicalizeFeedURL normalizes a posts URL to its listing shape, or a search
-// URL to its canonical one, and returns other URLs unchanged. It is idempotent.
-func CanonicalizeFeedURL(raw string) string {
+// CanonicalizeURL normalizes a posts URL to its listing shape, or a search URL
+// to its canonical one, and returns other URLs unchanged. It is idempotent.
+func CanonicalizeURL(raw string) string {
 	if c := CanonicalSearchURL(raw); c != "" {
 		return c
 	}
