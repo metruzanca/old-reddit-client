@@ -1,6 +1,6 @@
 # old-reddit-client
 
-A Go client for reading `old.reddit.com`. It fetchs subreddit and user
+A Go client for reading `old.reddit.com`. It fetches subreddit and user
 listings, search results, galleries and embeddable media from reddit's HTML.
 
 Reddit's listing and search pages are login-gated, so a client needs a
