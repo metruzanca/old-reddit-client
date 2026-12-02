@@ -178,21 +178,21 @@ func ListingTarget(raw string) (Target, bool) {
 		if sub == "" || !subredditRestOK(parts[2:]) {
 			return Target{}, false
 		}
-		fetch := &url.URL{Scheme: "https", Host: "old.reddit.com", Path: "/r/" + sub + "/new/"}
+		listing := &url.URL{Scheme: "https", Host: "old.reddit.com", Path: "/r/" + sub + "/new/"}
 		if q := paginationQuery(u); len(q) > 0 {
-			fetch.RawQuery = q.Encode()
+			listing.RawQuery = q.Encode()
 		}
-		return Target{Kind: "r", Name: sub, URL: fetch.String()}, true
+		return Target{Kind: "r", Name: sub, URL: listing.String()}, true
 	case "user", "u":
 		name := strings.TrimSuffix(parts[1], ".rss")
 		if name == "" || !userRestOK(parts[2:]) {
 			return Target{}, false
 		}
-		fetch := &url.URL{Scheme: "https", Host: "old.reddit.com", Path: "/user/" + name + "/submitted/"}
+		listing := &url.URL{Scheme: "https", Host: "old.reddit.com", Path: "/user/" + name + "/submitted/"}
 		q := paginationQuery(u)
 		q.Set("sort", "new")
-		fetch.RawQuery = q.Encode()
-		return Target{Kind: "u", Name: name, URL: fetch.String()}, true
+		listing.RawQuery = q.Encode()
+		return Target{Kind: "u", Name: name, URL: listing.String()}, true
 	}
 	return Target{}, false
 }

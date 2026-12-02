@@ -33,7 +33,7 @@ type Media struct {
 	Images      []string
 }
 
-// Media resolves a post's media. A gallery is fetched from reddit's embed page
+// Media resolves a post's media. A gallery is read from reddit's embed page
 // (cached per post), an image URL is rewritten to its full-res original, and
 // any other external page is checked for an oEmbed player. It never returns an
 // error: an unresolvable destination is just an ExternalURL.
@@ -79,7 +79,7 @@ const (
 	galleryCap = 1000
 )
 
-// galleryImages returns the full-res image URLs of a gallery post, fetched from
+// galleryImages returns the full-res image URLs of a gallery post, read from
 // its embed page. Results are cached per post id. A failed fetch is cached as an
 // empty result for the same TTL.
 func (c *Client) galleryImages(ctx context.Context, sub, id string) []string {

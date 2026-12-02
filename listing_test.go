@@ -187,7 +187,7 @@ func TestFetchListing(t *testing.T) {
 		t.Fatalf("posts = %d", len(res.Posts))
 	}
 	if !strings.Contains(tr.last.URL, "old.reddit.com/r/golang/new/") {
-		t.Errorf("fetch URL = %q", tr.last.URL)
+		t.Errorf("listing URL = %q", tr.last.URL)
 	}
 	if cookie := tr.last.Header.Get("Cookie"); !strings.Contains(cookie, "reddit_session=abc") || !strings.Contains(cookie, "over18=1") {
 		t.Errorf("Cookie = %q", cookie)

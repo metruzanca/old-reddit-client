@@ -62,13 +62,13 @@ func TestCanonicalSearchURL(t *testing.T) {
 
 func TestListingTarget(t *testing.T) {
 	cases := []struct {
-		in     string
-		ok     bool
-		kind   string
-		name   string
-		fetch string
-		title  string
-		home   string
+		in      string
+		ok      bool
+		kind    string
+		name    string
+		listing string
+		title   string
+		home    string
 	}{
 		{"https://www.reddit.com/r/golang/.rss", true, "r", "golang", "https://old.reddit.com/r/golang/new/", "r/golang", "https://www.reddit.com/r/golang"},
 		{"https://www.reddit.com/r/golang.rss", true, "r", "golang", "https://old.reddit.com/r/golang/new/", "r/golang", "https://www.reddit.com/r/golang"},
@@ -92,7 +92,7 @@ func TestListingTarget(t *testing.T) {
 		if !ok {
 			continue
 		}
-		if got.Kind != tc.kind || got.Name != tc.name || got.URL != tc.fetch || got.DisplayName() != tc.title || got.HomeURL() != tc.home {
+		if got.Kind != tc.kind || got.Name != tc.name || got.URL != tc.listing || got.DisplayName() != tc.title || got.HomeURL() != tc.home {
 			t.Errorf("ListingTarget(%q) = %+v", tc.in, got)
 		}
 	}
