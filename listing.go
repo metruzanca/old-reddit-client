@@ -34,8 +34,7 @@ func (c *Client) UserPosts(ctx context.Context, name string) (*Results, error) {
 
 // FetchListing fetches the newest posts of a resolved target.
 //
-// A page that is reddit's login wall or block page clears the cached login
-// session and returns ErrLoginRequired. A community or profile reddit reports as
+// A page that is reddit's login wall or block page returns ErrLoginRequired. A community or profile reddit reports as
 // banned, deleted or suspended returns a *GoneError; any other 404/410 is an
 // *HTTPError. An empty listing returns Results with no posts and a nil error.
 func (c *Client) FetchListing(ctx context.Context, target Target) (*Results, error) {
@@ -61,7 +60,6 @@ func (c *Client) FetchListing(ctx context.Context, target Target) (*Results, err
 	}
 	switch {
 	case resp.Status == http.StatusUnauthorized || resp.Status == http.StatusForbidden:
-		c.clearSession()
 		return nil, newHTTPError(resp, endpoint)
 	case resp.Status == http.StatusNotFound || resp.Status == http.StatusGone:
 		if gone, ok := goneError(target, resp); ok {
@@ -72,7 +70,6 @@ func (c *Client) FetchListing(ctx context.Context, target Target) (*Results, err
 		return nil, newHTTPError(resp, endpoint)
 	}
 	if IsLoginWall(resp.Body) || !IsListingPage(resp.Body) {
-		c.clearSession()
 		return nil, ErrLoginRequired
 	}
 	return &Results{

@@ -13,7 +13,7 @@ import (
 // login is ErrLoginRequired; a client with no session or credentials is
 // ErrNotConfigured. URL-shape errors come from the URL helpers.
 var (
-	ErrNotConfigured = errors.New("reddit credentials not set")
+	ErrNotConfigured = errors.New("reddit session cookie not set")
 	ErrLoginRequired = errors.New("reddit login required")
 	ErrNotRedditURL  = errors.New("not a reddit URL")
 	ErrNotSearchURL  = errors.New("not a reddit search URL")

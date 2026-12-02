@@ -4,7 +4,7 @@ A Go client for reading `old.reddit.com`. It fetches subreddit and user
 listings, search results, galleries and embeddable media from reddit's HTML.
 
 Reddit's listing and search pages are login-gated, so a client needs a
-`reddit_session` cookie or an account it can sign in with.
+`reddit_session` cookie from a logged-in browser session.
 
 The package is self-contained: no feed-reader types, no host interfaces, no
 opinions about how you store or display a post. It performs HTTP through a
@@ -89,15 +89,12 @@ media := client.Media(ctx, oldreddit.MediaRequest{
 
 ## Auth
 
-Two ways to sign in:
+The client reads reddit with a `reddit_session` cookie from a logged-in
+`old.reddit.com` browser session. There is no username/password login.
 
-- **Session cookie (recommended).** The `reddit_session` value from a logged-in
-  `old.reddit.com` browser session.
-- **Username and password.** The client attempts reddit's legacy form login.
-  Reddit protects login with a captcha and 2FA, so this is best-effort; use the
-  cookie when the account needs either.
-
-If you pass a session, no login is attempted.
+```go
+client.SetAuth(oldreddit.Auth{Session: "your reddit_session cookie"})
+```
 
 ## Transport
 

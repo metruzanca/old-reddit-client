@@ -4,85 +4,8 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
-	"net/url"
-	"strings"
 	"testing"
 )
-
-func TestLogin(t *testing.T) {
-	var gotForm url.Values
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		_ = r.ParseForm()
-		gotForm = r.PostForm
-		http.SetCookie(w, &http.Cookie{Name: "reddit_session", Value: "sess123"})
-		http.SetCookie(w, &http.Cookie{Name: "loid", Value: "abc"})
-		w.WriteHeader(http.StatusOK)
-		_, _ = w.Write([]byte(`{"json":{"errors":[],"data":{}}}`))
-	}))
-	defer srv.Close()
-
-	old := loginURL
-	loginURL = srv.URL
-	t.Cleanup(func() { loginURL = old })
-
-	c := New(Config{})
-	cookie, err := c.login(context.Background(), Auth{Username: "user", Password: "pass"})
-	if err != nil {
-		t.Fatalf("login: %v", err)
-	}
-	if !strings.Contains(cookie, "reddit_session=sess123") {
-		t.Fatalf("cookie = %q", cookie)
-	}
-	if gotForm.Get("user") != "user" || gotForm.Get("passwd") != "pass" {
-		t.Fatalf("login form = %v", gotForm)
-	}
-}
-
-func TestLoginWithoutCookieFails(t *testing.T) {
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-		w.WriteHeader(http.StatusOK)
-		_, _ = w.Write([]byte(`{"json":{"errors":[["WRONG_PASSWORD",{}]]}}`))
-	}))
-	defer srv.Close()
-	old := loginURL
-	loginURL = srv.URL
-	t.Cleanup(func() { loginURL = old })
-
-	c := New(Config{})
-	if _, err := c.login(context.Background(), Auth{Username: "u", Password: "p"}); err == nil {
-		t.Fatal("expected login to fail without a session cookie")
-	}
-}
-
-func TestCookieCachesLogin(t *testing.T) {
-	logins := 0
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-		logins++
-		http.SetCookie(w, &http.Cookie{Name: "reddit_session", Value: "sess123"})
-		w.WriteHeader(http.StatusOK)
-	}))
-	defer srv.Close()
-	old := loginURL
-	loginURL = srv.URL
-	t.Cleanup(func() { loginURL = old })
-
-	c := New(Config{})
-	c.SetAuth(Auth{Username: "user", Password: "pass"})
-	first, err := c.cookie(context.Background())
-	if err != nil {
-		t.Fatalf("cookie: %v", err)
-	}
-	second, err := c.cookie(context.Background())
-	if err != nil {
-		t.Fatalf("cookie: %v", err)
-	}
-	if first != second {
-		t.Fatalf("cached cookie changed: %q -> %q", first, second)
-	}
-	if logins != 1 {
-		t.Fatalf("logins = %d, want 1", logins)
-	}
-}
 
 func TestAccount(t *testing.T) {
 	var gotCookie, gotUA string

@@ -40,8 +40,7 @@ var (
 // becomes a subreddit: query term. A canonical URL with no query is
 // ErrNotSearchURL.
 //
-// A page that is reddit's login wall clears the cached login session and
-// returns ErrLoginRequired. An empty but genuine result set returns Results with
+// A page that is reddit's login wall returns ErrLoginRequired. An empty but genuine result set returns Results with
 // no posts and a nil error.
 func (c *Client) Search(ctx context.Context, rawURL string) (*Results, error) {
 	canonical := CanonicalSearchURL(rawURL)
@@ -61,14 +60,12 @@ func (c *Client) Search(ctx context.Context, rawURL string) (*Results, error) {
 	}
 	switch {
 	case resp.Status == http.StatusUnauthorized || resp.Status == http.StatusForbidden:
-		c.clearSession()
 		return nil, newHTTPError(resp, canonical)
 	case resp.Status >= 400:
 		return nil, newHTTPError(resp, canonical)
 	}
 	posts := ParseSearch(resp.Body)
 	if len(posts) == 0 && IsLoginWall(resp.Body) {
-		c.clearSession()
 		return nil, ErrLoginRequired
 	}
 	return &Results{
