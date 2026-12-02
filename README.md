@@ -84,7 +84,7 @@ media := client.Media(ctx, oldreddit.MediaRequest{
 })
 // media.Images for a gallery or image post,
 // media.EmbedURL for an embeddable player,
-// media.SourceURL for anything else.
+// media.ExternalURL for anything else.
 ```
 
 ## Auth

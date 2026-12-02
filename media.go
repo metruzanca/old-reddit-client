@@ -25,18 +25,18 @@ type MediaRequest struct {
 }
 
 // Media is a post's resolved view-time media. Images is a gallery of full-res
-// images; EmbedURL is an embeddable player's iframe source; SourceURL is a
+// images; EmbedURL is an embeddable player's iframe source; ExternalURL is a
 // non-embeddable external destination.
 type Media struct {
-	SourceURL string
-	EmbedURL  string
-	Images    []string
+	ExternalURL string
+	EmbedURL    string
+	Images      []string
 }
 
 // Media resolves a post's media. A gallery is fetched from reddit's embed page
 // (cached per post), an image URL is rewritten to its full-res original, and
 // any other external page is checked for an oEmbed player. It never returns an
-// error: an unresolvable destination is just a SourceURL.
+// error: an unresolvable destination is just an ExternalURL.
 func (c *Client) Media(ctx context.Context, req MediaRequest) Media {
 	dest := strings.TrimSpace(req.Destination)
 	if dest == "" {
@@ -53,9 +53,9 @@ func (c *Client) Media(ctx context.Context, req MediaRequest) Media {
 		return Media{Images: []string{dest}}
 	}
 	if e, err := c.embed(ctx, dest); err == nil && e.Src != "" {
-		return Media{SourceURL: dest, EmbedURL: e.Src}
+		return Media{ExternalURL: dest, EmbedURL: e.Src}
 	}
-	return Media{SourceURL: dest}
+	return Media{ExternalURL: dest}
 }
 
 // embed discovers a page's oEmbed player through the client's Transport.

@@ -50,14 +50,14 @@ func TestMediaExternalNoEmbed(t *testing.T) {
 	}}
 	c := New(Config{Transport: tr})
 	m := c.Media(context.Background(), MediaRequest{Destination: "https://example.com/article"})
-	if m.SourceURL != "https://example.com/article" || m.EmbedURL != "" || len(m.Images) != 0 {
+	if m.ExternalURL != "https://example.com/article" || m.EmbedURL != "" || len(m.Images) != 0 {
 		t.Fatalf("media = %+v", m)
 	}
 }
 
 func TestMediaEmpty(t *testing.T) {
 	c := New(Config{})
-	if m := c.Media(context.Background(), MediaRequest{}); m.SourceURL != "" || m.EmbedURL != "" || len(m.Images) != 0 {
+	if m := c.Media(context.Background(), MediaRequest{}); m.ExternalURL != "" || m.EmbedURL != "" || len(m.Images) != 0 {
 		t.Fatalf("media = %+v", m)
 	}
 }
